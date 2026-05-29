@@ -1,0 +1,65 @@
+[
+  {
+    "id": "top_black_tshirt",
+    "name": "Black T-shirt",
+    "category": "top",
+    "colors": ["black"],
+    "warmth": 1,
+    "formality": 1,
+    "tags": ["casual", "basic"]
+  },
+  {
+    "id": "top_navy_sweater",
+    "name": "Navy sweater",
+    "category": "top",
+    "colors": ["navy"],
+    "warmth": 3,
+    "formality": 2,
+    "tags": ["casual", "work"]
+  },
+  {
+    "id": "bottom_blue_jeans",
+    "name": "Blue jeans",
+    "category": "bottom",
+    "colors": ["blue"],
+    "warmth": 2,
+    "formality": 2,
+    "tags": ["casual"]
+  },
+  {
+    "id": "bottom_gray_chinos",
+    "name": "Gray chinos",
+    "category": "bottom",
+    "colors": ["gray"],
+    "warmth": 2,
+    "formality": 3,
+    "tags": ["work", "smart casual"]
+  },
+  {
+    "id": "shoes_white_sneakers",
+    "name": "White sneakers",
+    "category": "shoes",
+    "colors": ["white"],
+    "warmth": 1,
+    "formality": 1,
+    "tags": ["casual"]
+  },
+  {
+    "id": "shoes_black_derbies",
+    "name": "Black derbies",
+    "category": "shoes",
+    "colors": ["black"],
+    "warmth": 2,
+    "formality": 4,
+    "tags": ["work", "formal"]
+  },
+  {
+    "id": "outerwear_gray_coat",
+    "name": "Gray coat",
+    "category": "outerwear",
+    "colors": ["gray"],
+    "warmth": 4,
+    "formality": 3,
+    "tags": ["cold", "work"]
+  }
+]
