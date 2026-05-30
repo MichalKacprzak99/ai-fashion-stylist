@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Change Verification"
+  short_description: "Run the repo's verification stack"
+  default_prompt: "Use $code-change-verification to verify my code changes before I mark them complete."
