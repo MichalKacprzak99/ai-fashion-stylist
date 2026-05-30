@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Protocol
 
 import httpx
 
@@ -9,6 +9,10 @@ from ai_fashion_stylist.models import WeatherSnapshot
 
 class WeatherError(RuntimeError):
     pass
+
+
+class WeatherProvider(Protocol):
+    def __call__(self, city: str) -> WeatherSnapshot: ...
 
 
 WEATHER_CODE_LABELS = {

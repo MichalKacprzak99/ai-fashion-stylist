@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "recommended_at": "2026-05-29T21:58:37.187005Z",
+    "city": "Krakow",
+    "occasion": "casual",
+    "recommendation": {
+      "top_id": "top_navy_sweater",
+      "bottom_id": "bottom_gray_chinos",
+      "shoes_id": "shoes_white_sneakers",
+      "outerwear_id": null,
+      "accessory_ids": [],
+      "reasoning": "Simple, comfortable casual look in your preferred palette: navy + gray is clean and cohesive, and white sneakers keep it relaxed. Sweater adds just enough warmth for a mild 16\u00b0C day.",
+      "weather_notes": "16\u00b0C and clear with light wind: no outerwear needed, but bring the gray coat if you\u2019ll be out late when temps drop.",
+      "confidence": 0.83
+    }
+  }
+]

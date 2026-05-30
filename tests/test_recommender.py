@@ -1,6 +1,7 @@
 import pytest
 
 from ai_fashion_stylist.models import (
+    Category,
     OutfitRecommendation,
     UserPreferences,
     WardrobeItem,
@@ -13,7 +14,7 @@ from ai_fashion_stylist.recommender import (
 )
 
 
-def make_item(item_id: str, category: str) -> WardrobeItem:
+def make_item(item_id: str, category: Category) -> WardrobeItem:
     return WardrobeItem(
         id=item_id,
         name=item_id.replace("_", " ").title(),
@@ -26,7 +27,7 @@ def make_item(item_id: str, category: str) -> WardrobeItem:
 
 def test_recommender_rejects_missing_required_categories() -> None:
     with pytest.raises(RecommendationError, match="bottom"):
-        validate_required_categories([make_item("top", "top")])
+        validate_required_categories([make_item("top", Category.TOP)])
 
 
 def test_recommendation_must_reference_known_item_ids() -> None:
@@ -39,8 +40,8 @@ def test_recommendation_must_reference_known_item_ids() -> None:
         confidence=0.8,
     )
     items_by_id = {
-        "top": make_item("top", "top"),
-        "bottom": make_item("bottom", "bottom"),
+        "top": make_item("top", Category.TOP),
+        "bottom": make_item("bottom", Category.BOTTOM),
     }
 
     with pytest.raises(RecommendationError, match="unknown shoes_id"):
@@ -48,7 +49,11 @@ def test_recommendation_must_reference_known_item_ids() -> None:
 
 
 def test_mocked_agent_output_shape() -> None:
-    wardrobe = [make_item("top", "top"), make_item("bottom", "bottom"), make_item("shoes", "shoes")]
+    wardrobe = [
+        make_item("top", Category.TOP),
+        make_item("bottom", Category.BOTTOM),
+        make_item("shoes", Category.SHOES),
+    ]
     preferences = UserPreferences(preferred_colors=["black"], disliked_colors=[], default_style="casual")
     weather = WeatherSnapshot(city="Warsaw", temperature_c=20, condition="clear")
 

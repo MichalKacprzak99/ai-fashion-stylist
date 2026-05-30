@@ -33,7 +33,7 @@ def recommend(
             result = recommend_today(
                 city,
                 occasion,
-                weather_provider=lambda requested_city: manual_weather(requested_city, temperature_c, condition),
+                weather_provider=lambda city: manual_weather(city, temperature_c, condition),
             )
         else:
             result = recommend_today(city, occasion)

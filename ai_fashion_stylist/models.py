@@ -82,18 +82,23 @@ class OutfitRecommendation(BaseModel):
 
     @model_validator(mode="after")
     def require_distinct_items(self) -> Self:
-        selected: list[str | None] = [
+
+        selected_ids = self.items_ids
+        if len(selected_ids) != len(set(selected_ids)):
+            msg = "outfit item ids must be distinct"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def items_ids(self) -> list[str]:
+        _items_ids: list[str | None] = [
             self.top_id,
             self.bottom_id,
             self.shoes_id,
             self.outerwear_id,
             *self.accessory_ids,
         ]
-        selected_ids = [item_id for item_id in selected if item_id is not None]
-        if len(selected_ids) != len(set(selected_ids)):
-            msg = "outfit item ids must be distinct"
-            raise ValueError(msg)
-        return self
+        return [item_id for item_id in _items_ids if item_id is not None]
 
 
 class OutfitHistoryEntry(BaseModel):

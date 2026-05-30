@@ -1,14 +1,14 @@
 import pytest
 from pydantic import ValidationError
 
-from ai_fashion_stylist.models import OutfitRecommendation, WardrobeItem
+from ai_fashion_stylist.models import Category, OutfitRecommendation, WardrobeItem
 
 
 def test_wardrobe_item_normalizes_colors_and_tags() -> None:
     item = WardrobeItem(
         id="top",
         name="Top",
-        category="top",
+        category=Category.TOP,
         colors=[" Black "],
         warmth=1,
         formality=2,
@@ -21,13 +21,15 @@ def test_wardrobe_item_normalizes_colors_and_tags() -> None:
 
 def test_wardrobe_item_rejects_invalid_category() -> None:
     with pytest.raises(ValidationError, match="category"):
-        WardrobeItem(
-            id="bad",
-            name="Bad",
-            category="hat",
-            colors=["black"],
-            warmth=1,
-            formality=1,
+        WardrobeItem.model_validate(
+            {
+                "id": "bad",
+                "name": "Bad",
+                "category": "hat",
+                "colors": ["black"],
+                "warmth": 1,
+                "formality": 1,
+            }
         )
 
 

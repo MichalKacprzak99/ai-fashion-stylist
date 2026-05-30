@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import dataclass
 
-from ai_fashion_stylist.agent import recommend_with_ai
-from ai_fashion_stylist.models import Category, OutfitHistoryEntry, OutfitRecommendation, UserPreferences, WardrobeItem
+from ai_fashion_stylist.agent import AgentRecommender, recommend_with_ai
+from ai_fashion_stylist.models import Category, OutfitHistoryEntry, OutfitRecommendation, WardrobeItem
 from ai_fashion_stylist.storage import load_history, load_preferences, load_wardrobe, save_history
-from ai_fashion_stylist.weather import get_weather
+from ai_fashion_stylist.weather import WeatherProvider, get_weather
 
 
 class RecommendationError(RuntimeError):
@@ -19,17 +18,11 @@ class RecommendationResult:
     items_by_id: dict[str, WardrobeItem]
 
 
-AgentRecommender = Callable[
-    [list[WardrobeItem], UserPreferences, object, str, list[str]],
-    OutfitRecommendation,
-]
-
-
 def recommend_today(
     city: str,
     occasion: str | None = None,
     *,
-    weather_provider: Callable[[str], object] = get_weather,
+    weather_provider: WeatherProvider = get_weather,
     agent_recommender: AgentRecommender = recommend_with_ai,
     persist_history: bool = True,
 ) -> RecommendationResult:
@@ -82,17 +75,8 @@ def get_recent_item_ids(history: list[OutfitHistoryEntry], limit: int = 5) -> li
     item_ids: list[str] = []
     for entry in recent_entries:
         recommendation = entry.recommendation
-        item_ids.extend(
-            item_id
-            for item_id in [
-                recommendation.top_id,
-                recommendation.bottom_id,
-                recommendation.shoes_id,
-                recommendation.outerwear_id,
-                *recommendation.accessory_ids,
-            ]
-            if item_id is not None
-        )
+        item_ids.extend(recommendation.items_ids)
+
     return sorted(set(item_ids))
 
 
